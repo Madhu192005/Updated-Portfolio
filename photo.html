@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <title>Photo Showcase - Madhusudhanan</title>
+    <style>
+        .photo-page main{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:0;
+        }
+        .photo-hero{
+            width:100%;
+            height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .photo-card{
+            max-width:420px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:3rem;
+        }
+        .photo-frame{
+            position:relative;
+            transform-style:preserve-3d;
+            cursor:pointer;
+        }
+        .photo-frame::before{
+            content:'';
+            position:absolute;
+            inset:-22px;
+            border-radius:32px;
+            background:conic-gradient(from 120deg,#00e676,#1de9b6,#26a69a,#00c853,#00e676);
+            opacity:.45;
+            filter:blur(12px);
+            animation:photoGlow 10s linear infinite;
+            z-index:-1;
+        }
+        .photo-frame::after{
+            content:'';
+            position:absolute;
+            left:8%;
+            right:8%;
+            bottom:-26px;
+            height:26px;
+            border-radius:50%;
+            background:radial-gradient(ellipse at center,rgba(0,0,0,.9),transparent 70%);
+            opacity:.85;
+            transform:translateZ(-40px);
+        }
+        @keyframes photoGlow{
+            0%{transform:rotate(0deg);opacity:.25;}
+            50%{opacity:.7;}
+            100%{transform:rotate(360deg);opacity:.25;}
+        }
+        .photo-frame img{
+            width:260px;
+            max-width:70vw;
+            border-radius:28px;
+            box-shadow:
+                0 25px 50px rgba(0,0,0,.9),
+                0 0 40px rgba(0,200,83,.8);
+            border:2px solid rgba(200,230,201,.9);
+            transform-origin:center;
+            transform:
+                translate3d(0,0,60px)
+                rotateX(var(--photoTiltX,0deg))
+                rotateY(var(--photoTiltY,0deg));
+            animation:photoFloat 5s ease-in-out infinite alternate;
+        }
+        @keyframes photoFloat{
+            0%{transform:translate3d(0,0,60px) rotateX(-2deg) rotateY(-2deg);}
+            50%{transform:translate3d(0,-14px,90px) rotateX(-6deg) rotateY(4deg);}
+            100%{transform:translate3d(0,0,60px) rotateX(-2deg) rotateY(-2deg);}
+        }
+        .photo-frame.spin img{
+            animation:photoSpin 4s linear infinite;
+        }
+        @keyframes photoSpin{
+            0%{
+                transform:translate3d(0,0,70px) rotateY(0deg) rotateX(0deg);
+            }
+            50%{
+                transform:translate3d(0,-10px,90px) rotateY(180deg) rotateX(6deg);
+            }
+            100%{
+                transform:translate3d(0,0,70px) rotateY(360deg) rotateX(0deg);
+            }
+        }
+        @media(max-width:900px){
+            .photo-card{
+                padding:2rem;
+            }
+        }
+    </style>
+</head>
+<body class="photo-page">
+    <main>
+        <section class="photo-hero">
+            <div class="hero-3d-scene">
+                <div class="hero-3d-card photo-card" id="photo3d">
+                    <div class="photo-frame" id="photoFrame">
+                        <a href="red.html">
+                            <img src="image-removebg-preview.png" alt="Animated portrait of Madhusudhanan">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const card = document.getElementById("photo3d");
+        const frame = document.getElementById("photoFrame");
+        if (!card || !frame) return;
+
+        const strength = 14;
+
+        card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateY = ((x - centerX) / centerX) * strength;
+            const rotateX = -((y - centerY) / centerY) * strength;
+
+            frame.style.setProperty("--photoTiltX", rotateX + "deg");
+            frame.style.setProperty("--photoTiltY", rotateY + "deg");
+
+            const glowX = ((x - centerX) / centerX) * 12;
+            const glowY = ((y - centerY) / centerY) * 12;
+            frame.style.boxShadow =
+                glowX.toFixed(1) + "px " +
+                (-glowY).toFixed(1) + "px 35px rgba(0,200,83,.6)";
+        });
+
+        card.addEventListener("mouseleave", () => {
+            frame.style.setProperty("--photoTiltX", "0deg");
+            frame.style.setProperty("--photoTiltY", "0deg");
+            frame.style.boxShadow = "none";
+        });
+
+        frame.addEventListener("click", () => {
+            frame.classList.toggle("spin");
+        });
+    });
+    </script>
+</body>
+</html>

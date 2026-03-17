@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills & Projects - My Portfolio</title>
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+            * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #020504 0%, #020b06 25%, #03120a 55%, #031a0d 75%, #042112 100%);
+            color: #e8fff6; 
+            line-height: 1.6;
+            margin: 0;
+            padding-top: 40px; 
+            position: relative; 
+            overflow-x: hidden; 
+            min-height: 100vh; 
+            display: flex;
+            flex-direction: column;
+        }
+        body::before {
+            content: '';
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(0,150,80,0.25) 0%, transparent 55%),
+                radial-gradient(circle at 80% 20%, rgba(46,204,113,0.35) 0%, transparent 55%),
+                radial-gradient(circle at 40% 80%, rgba(0,100,60,0.3) 0%, transparent 55%),
+                radial-gradient(circle at 60% 40%, rgba(0,77,49,0.28) 0%, transparent 55%);
+            animation: backgroundShift 12s ease-in-out infinite alternate;
+            z-index: -1; 
+        }
+
+        @keyframes backgroundShift {
+            0% { transform: translateX(-20px) translateY(-10px); }
+            100% { transform: translateX(20px) translateY(10px); }
+        }
+        header {
+            background: transparent;
+            color: #e8fff6;
+            text-align: center;
+            padding: 10px 0 0;
+            position: static; 
+            width: 100%; 
+            top: auto; 
+            left: auto; 
+            z-index: 1; 
+            backdrop-filter: none; 
+            box-shadow: none; 
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            margin: 0 0 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px rgba(200, 230, 201, 0.6); 
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 999px;
+            background: radial-gradient(circle at top left, rgba(0,0,0,0.85), rgba(0,0,0,0.7));
+            border: 1px solid rgba(200,230,201,0.3);
+        }
+        main {
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 10%;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            font-size: 2.5rem; 
+            color: #e8fff6;
+            margin-bottom: 30px; 
+            text-shadow: 0 0 12px rgba(200, 230, 201, 0.3); 
+            border-bottom: 2px solid #26a69a; 
+            padding-bottom: 10px;
+            display: inline-block; 
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 25px; 
+            margin-top: 40px;
+            width: 100%;
+            max-width: 1200px; 
+
+        .item-card {
+            background:
+                radial-gradient(circle at top left, rgba(165,214,167,0.22), transparent 60%),
+                radial-gradient(circle at bottom right, rgba(46,204,113,0.32), rgba(1,15,8,0.98)); 
+            padding: 30px; 
+            border-radius: 16px; 
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8); 
+            transition: 0.3s ease-in-out;
+            border: 1px solid rgba(200, 230, 201, 0.18); 
+            backdrop-filter: blur(8px); 
+            text-align: left; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .item-card h3 {
+            font-size: 1.8rem; 
+            color: #81c784; 
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(129, 199, 132, 0.7); 
+        }
+
+        .item-card p {
+            color: #c8e6c9; 
+            font-size: 1.1rem; 
+            margin-bottom: 10px; 
+        }
+
+        .item-card ul {
+            list-style: none; 
+            padding-left: 0;
+            margin-top: 10px;
+        }
+
+        .item-card ul li {
+            color: #a5d6a7; 
+            font-size: 1rem;
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 20px; 
+        }
+
+        .item-card ul li::before {
+            content: '•'; 
+            color: #26a69a; 
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+       .item-card:hover {
+            transform: translateY(-8px) scale(1.01); 
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9); 
+            border-color: rgba(200, 230, 201, 0.35); 
+        }
+        footer {
+            background-color: rgba(0, 0, 0, 0.75); 
+            color: #e8fff6;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.3); 
+            margin-top: auto;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 1024px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .item-card h3 {
+                font-size: 1.6rem;
+            }
+            .item-card p, .item-card ul li {
+                font-size: 1rem;
+            }
+            .grid-container {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            body {
+                padding-top: 80px; 
+            }
+            main {
+                padding: 40px 5%;
+            }
+            header {
+                padding: 15px 0;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .item-card {
+                padding: 25px;
+            }
+            .item-card h3 {
+                font-size: 1.4rem;
+            }
+            .item-card p, .item-card ul li {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .item-card {
+                padding: 20px;
+            }
+            .item-card h3 {
+                font-size: 1.2rem;
+            }
+            .item-card p, .item-card ul li {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Skills & Projects</h1>
+    </header>
+
+    <main>
+        <section id="skills">
+            <h2>My Skills</h2>
+            <div class="grid-container">
+                <div class="item-card">
+                    <h3>Web Development</h3>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                <div class="item-card">
+                    <h3>UI/UX Design</h3>
+                    <ul>
+                        <li>Figma</li>
+                        <li>Canva</li>
+                        <li>WordPress</li>
+                    </ul>
+                </div>
+                <div class="item-card">
+                    <h3>Analytics</h3>
+                    <ul>
+                        <li>Python - Pandas</li>
+                        <li>PowerBI</li>
+                        <li>Tableau</li>
+                    </ul>
+                </div>
+                <div class="item-card">
+                    <h3>Testing</h3>
+                    <ul>
+                        <li>Postman API</li>
+                    </ul>
+                </div>
+                <div class="item-card">
+                    <h3>Pattern Finding</h3>
+                    <ul>
+                        <li>Machine Learning</li>
+                    </ul>
+                </div>
+                <div class="item-card">
+                    <h3>Version Control</h3>
+                    <ul>
+                        <li>Git</li>
+                    </ul>
+                </div>
+                <div class="item-card">
+                    <h3>Development</h3>
+                    <ul>
+                        <li>Java</li>
+                        <li>Rust</li>
+                        <li>Node.js</li>
+                    </ul>
+                </div>
+                <div class="item-card">
+                    <h3>Database</h3>
+                    <ul>
+                        <li>Mysql</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="grid-container">
+                <div class="item-card">
+                    <h3>AI Based Chatbot Museum Registration System</h3>
+                    <p>Technologies: HTML, CSS, JavaScript, Node.js, SQL</p>
+                </div>
+                <div class="item-card">
+                    <h3>Sales Analytics Projection</h3>
+                    <p>Technologies: Machine Learning, PowerBI, Python</p>
+                </div>
+                <div class="item-card">
+                    <h3>Personnel Portfolio</h3>
+                    <p>Technologies: HTML, CSS</p>
+                </div>
+                <div class="item-card">
+                    <h3>Robotics Website</h3>
+                    <p>Technologies: HTML, CSS, JavaScript</p>
+                </div>
+                <div class="item-card">
+                    <h3>Online Course Reservation System</h3>
+                    <p>Technologies: HTML, CSS, Spring Boot, MongoDB</p>
+                </div>
+                <div class="item-card">
+                    <h3>Swiggy Analysis</h3>
+                    <p>Technologies: PowerBI</p>
+                </div>
+                <div class="item-card">
+                    <h3>Food Delivery - UI/UX Design</h3>
+                    <p>Technologies: Canva</p>
+                </div>
+                <div class="item-card">
+                    <h3>Travel App</h3>
+                    <p>Technologies: JavaScript, React, Node.js, Sql, Streamlit</p>
+                </div>
+                <div class="item-card">
+                    <h3>Ai based Deepfake Detection Dashboard</h3>
+                    <p>Technologies: Machine learning, Deep learning, Mongodb,PowerBI ,Flutter, OpenAPI</p>
+                </div>
+                <div class="item-card">
+                    <h3>Zip Comp/Decompress</h3>
+                    <p>Technologies: Rust , Binary Encoder</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My Portfolio. All rights reserved.</p>
+    </footer>
+</body>
+</html>
